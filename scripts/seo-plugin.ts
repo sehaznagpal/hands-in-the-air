@@ -3,7 +3,7 @@
  *  - dev and build: every request for the app gets the <head> (title, description, canonical, Open Graph, Twitter,
  *    JSON-LD), the right visible page and the right <h1> for its route;
  *  - build: one prerendered HTML file per route (about.html, canvas.html, ...), which Vercel serves at /about etc.
- *    with cleanUrls; plus public/sitemap.xml with today's date.
+ *    through the rewrites in vercel.json; plus public/sitemap.xml with today's date.
  * The routes and texts live in src/routes.ts.
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -108,13 +108,17 @@ export function applyRoute(html: string, r: RouteInfo) {
 export function seoPlugin(): Plugin {
   let root = process.cwd();
   let outDir = 'dist';
+  let building = false;
   return {
     name: 'seo',
     configResolved(c) {
       root = c.root;
       outDir = c.build.outDir;
+      building = c.command === 'build';
     },
     buildStart() {
+      // Only a real build re-dates the sitemap; the dev server and the tests leave the file alone.
+      if (!building) return;
       const date = new Date().toISOString().slice(0, 10);
       const urls = ROUTES.map((r) => `  <url>\n    <loc>${canonical(r)}</loc>\n    <lastmod>${date}</lastmod>\n  </url>`).join('\n');
       writeFileSync(join(root, 'public', 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
