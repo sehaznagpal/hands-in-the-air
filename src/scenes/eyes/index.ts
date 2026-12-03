@@ -83,7 +83,8 @@ function buildRig(host: HTMLElement): Rig {
  * nobody is there and jump when a hand comes very close.
  */
 export class EyesScene implements Scene {
-  readonly help = 'Move your hand and she watches it. Show two hands and each eye picks one. Get close and she\'ll notice. No camera? Move your mouse.';
+  readonly help =
+    "Move your hand and she watches it. Show two hands and each eye picks one. Get close and she'll notice. No camera? Move your mouse.";
 
   private ctx!: SceneContext;
   private stage = el('div', 'eyes-stage');
@@ -171,7 +172,10 @@ export class EyesScene implements Scene {
     let tiltTarget = 0;
     const rig = this.rig;
     if (rig) {
-      for (const [side, t] of [['left', tg[0]], ['right', tg[1]]] as const) {
+      for (const [side, t] of [
+        ['left', tg[0]],
+        ['right', tg[1]],
+      ] as const) {
         const eye = rig.eyes[side];
         const r = eye.anchor.getBoundingClientRect();
         const g = gaze(r.x + r.width / 2, r.y + r.height / 2, t.x, t.y, reach);
@@ -187,7 +191,10 @@ export class EyesScene implements Scene {
       for (const h of rig.head) h.setAttribute('transform', rot);
       for (const side of ['left', 'right'] as const) {
         const e = rig.eyes[side];
-        e.inner.setAttribute('transform', `${rot} translate(${(e.gx * e.rangeX).toFixed(2)} ${(e.gy * e.rangeY).toFixed(2)})`);
+        e.inner.setAttribute(
+          'transform',
+          `${rot} translate(${(e.gx * e.rangeX).toFixed(2)} ${(e.gy * e.rangeY).toFixed(2)})`,
+        );
         e.setLid(lid);
       }
     }
@@ -207,5 +214,8 @@ export class EyesScene implements Scene {
 /** The largest hand scale in view (0 with no hand). */
 function closestHand(ctx: SceneContext, hands: HandSignals) {
   if (!ctx.host.tracking) return 0;
-  return Math.max(hands.left.state.present ? hands.left.state.scale : 0, hands.right.state.present ? hands.right.state.scale : 0);
+  return Math.max(
+    hands.left.state.present ? hands.left.state.scale : 0,
+    hands.right.state.present ? hands.right.state.scale : 0,
+  );
 }

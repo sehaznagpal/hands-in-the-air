@@ -7,7 +7,8 @@
 
 export const VASES = 5;
 
-const css = (name: string, fallback: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+const css = (name: string, fallback: string) =>
+  getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
 
 export interface Palette {
   bg: string;
@@ -83,7 +84,13 @@ export function layoutRow(W: number, H: number, top: number): Row {
   const baseY = ledgeTop + 0.1 * Math.min(W / 9, H / 6);
   const u = Math.max(14, Math.min((W - 2 * edge) / (4 * pitchU + 1), (baseY - top) / 3.25));
   const pitch = u * pitchU;
-  return { u, pitch, xs: Array.from({ length: VASES }, (_, k) => W / 2 + (k - 2) * pitch), baseY: ledgeTop + 0.1 * u, ledgeTop };
+  return {
+    u,
+    pitch,
+    xs: Array.from({ length: VASES }, (_, k) => W / 2 + (k - 2) * pitch),
+    baseY: ledgeTop + 0.1 * u,
+    ledgeTop,
+  };
 }
 
 // ---------------------------------------------------------------- grain
@@ -98,7 +105,7 @@ function grain() {
   const g = c.getContext('2d')!;
   const img = g.createImageData(192, 192);
   let s = 987654;
-  const rnd = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+  const rnd = () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296;
   for (let i = 0; i < img.data.length; i += 4) {
     const v = rnd() > 0.45 ? 255 : 0;
     img.data[i] = img.data[i + 1] = img.data[i + 2] = v;
@@ -179,13 +186,36 @@ function petalPath(g: CanvasRenderingContext2D, len: number, wid: number, seed: 
   const j = (k: number) => hash(seed, k) * 0.08;
   g.beginPath();
   g.moveTo(0, 0);
-  g.bezierCurveTo(wid * (1 + j(1)), -len * (0.2 + j(2)), wid * (0.9 + round * 0.4 + j(3)), -len * (0.85 + round * 0.2), 0, -len * (1 + j(4) * 0.4));
-  g.bezierCurveTo(-wid * (0.9 + round * 0.4 + j(5)), -len * (0.85 + round * 0.2), -wid * (1 + j(6)), -len * (0.2 + j(7)), 0, 0);
+  g.bezierCurveTo(
+    wid * (1 + j(1)),
+    -len * (0.2 + j(2)),
+    wid * (0.9 + round * 0.4 + j(3)),
+    -len * (0.85 + round * 0.2),
+    0,
+    -len * (1 + j(4) * 0.4),
+  );
+  g.bezierCurveTo(
+    -wid * (0.9 + round * 0.4 + j(5)),
+    -len * (0.85 + round * 0.2),
+    -wid * (1 + j(6)),
+    -len * (0.2 + j(7)),
+    0,
+    0,
+  );
   g.closePath();
 }
 
 /** A pointed leaf from the origin up to (0, -len), turned by `ang` (0 = up), with a darker half. */
-function leaf(g: CanvasRenderingContext2D, x: number, y: number, ang: number, len: number, wid: number, seed: number, fill: string) {
+function leaf(
+  g: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  ang: number,
+  len: number,
+  wid: number,
+  seed: number,
+  fill: string,
+) {
   g.save();
   g.translate(x, y);
   g.rotate(ang);
@@ -206,7 +236,17 @@ function leaf(g: CanvasRenderingContext2D, x: number, y: number, ang: number, le
   g.restore();
 }
 
-function stem(g: CanvasRenderingContext2D, x0: number, y0: number, cx: number, cy: number, x1: number, y1: number, color: string, w = 0.032) {
+function stem(
+  g: CanvasRenderingContext2D,
+  x0: number,
+  y0: number,
+  cx: number,
+  cy: number,
+  x1: number,
+  y1: number,
+  color: string,
+  w = 0.032,
+) {
   g.strokeStyle = color;
   g.lineWidth = w;
   g.lineCap = 'round';
@@ -271,10 +311,15 @@ function berries(g: CanvasRenderingContext2D, e: number, pal: Palette) {
       g.moveTo(p.x, p.y);
       g.lineTo(bx, by);
       g.stroke();
-      inked(g, pal.orange, () => {
-        g.beginPath();
-        g.arc(bx, by, 0.062 * pop, 0, Math.PI * 2);
-      }, 0.012);
+      inked(
+        g,
+        pal.orange,
+        () => {
+          g.beginPath();
+          g.arc(bx, by, 0.062 * pop, 0, Math.PI * 2);
+        },
+        0.012,
+      );
     }
   });
 }
@@ -294,14 +339,34 @@ function cupFlower(g: CanvasRenderingContext2D, e: number, pal: Palette) {
   cup(g, 0.34, e, pal.blue, 7);
   // Orange stamen dots show as it opens.
   const a = smooth((e - 0.3) / 0.5);
-  for (const [x, y] of [[-0.06, -0.3], [0.05, -0.34], [0, -0.22]]) dot(g, x, y * (0.6 + 0.4 * e), 0.032 * a, pal.orange);
+  for (const [x, y] of [
+    [-0.06, -0.3],
+    [0.05, -0.34],
+    [0, -0.22],
+  ])
+    dot(g, x, y * (0.6 + 0.4 * e), 0.032 * a, pal.orange);
   g.restore();
 }
 
 /** Three tulip-style blooms and long olive blades. */
 function tulips(g: CanvasRenderingContext2D, e: number, pal: Palette) {
-  [-0.9, -0.38, 0.38, 0.9].forEach((a, i) => leaf(g, 0, 0.05, a * lerp(0.4, 1, e), (1.05 - Math.abs(a) * 0.15) * lerp(0.55, 1, e), 0.13, 60 + i, i % 2 ? pal.lime : pal.olive));
-  const heads: [number, number, string][] = [[-0.45, -1.2, pal.cream], [0.08, -1.55, pal.pink], [0.5, -1.0, pal.cream]];
+  [-0.9, -0.38, 0.38, 0.9].forEach((a, i) =>
+    leaf(
+      g,
+      0,
+      0.05,
+      a * lerp(0.4, 1, e),
+      (1.05 - Math.abs(a) * 0.15) * lerp(0.55, 1, e),
+      0.13,
+      60 + i,
+      i % 2 ? pal.lime : pal.olive,
+    ),
+  );
+  const heads: [number, number, string][] = [
+    [-0.45, -1.2, pal.cream],
+    [0.08, -1.55, pal.pink],
+    [0.5, -1.0, pal.cream],
+  ];
   heads.forEach(([x, y, col], i) => {
     const k = lerp(0.82, 1, e);
     stem(g, 0, 0.05, x * 0.3, y * 0.5, x, y * k, pal.olive, 0.03);
@@ -315,8 +380,14 @@ function tulips(g: CanvasRenderingContext2D, e: number, pal: Palette) {
 
 /** Round pom flowers on stems, with broad lime leaves. */
 function poms(g: CanvasRenderingContext2D, e: number, pal: Palette) {
-  [-1.15, -0.55, 0.5, 1.1].forEach((a, i) => leaf(g, 0, 0.05, a * lerp(0.45, 1, e), 0.8 * lerp(0.6, 1, e), 0.3, 90 + i, i % 2 ? pal.olive : pal.lime));
-  const heads: [number, number][] = [[-0.55, -1.15], [0.15, -1.5], [0.6, -1.0]];
+  [-1.15, -0.55, 0.5, 1.1].forEach((a, i) =>
+    leaf(g, 0, 0.05, a * lerp(0.45, 1, e), 0.8 * lerp(0.6, 1, e), 0.3, 90 + i, i % 2 ? pal.olive : pal.lime),
+  );
+  const heads: [number, number][] = [
+    [-0.55, -1.15],
+    [0.15, -1.5],
+    [0.6, -1.0],
+  ];
   heads.forEach(([x, y], i) => {
     const k = lerp(0.85, 1, e);
     stem(g, 0, 0.05, x * 0.3, y * 0.5, x, y * k, pal.olive, 0.03);
@@ -326,30 +397,46 @@ function poms(g: CanvasRenderingContext2D, e: number, pal: Palette) {
     g.translate(x, y * k);
     if (ek < 1) {
       g.globalAlpha = 1 - ek;
-      inked(g, pal.pink, () => {
-        g.beginPath();
-        g.ellipse(0, -0.07, 0.15, 0.25, 0, 0, Math.PI * 2);
-      }, 0.012);
+      inked(
+        g,
+        pal.pink,
+        () => {
+          g.beginPath();
+          g.ellipse(0, -0.07, 0.15, 0.25, 0, 0, Math.PI * 2);
+        },
+        0.012,
+      );
       g.globalAlpha = 1;
     }
-    inked(g, pal.pink, () => {
-      g.beginPath();
-      g.arc(0, 0, r * 0.82, 0, Math.PI * 2);
-      for (let b = 0; b < 9; b++) {
-        const an = (b / 9) * Math.PI * 2 + hash(i, b) * 0.1;
-        g.moveTo(Math.cos(an) * r * 0.64 + r * 0.38, Math.sin(an) * r * 0.64);
-        g.arc(Math.cos(an) * r * 0.64, Math.sin(an) * r * 0.64, r * 0.38, 0, Math.PI * 2);
-      }
-    }, 0.012);
+    inked(
+      g,
+      pal.pink,
+      () => {
+        g.beginPath();
+        g.arc(0, 0, r * 0.82, 0, Math.PI * 2);
+        for (let b = 0; b < 9; b++) {
+          const an = (b / 9) * Math.PI * 2 + hash(i, b) * 0.1;
+          g.moveTo(Math.cos(an) * r * 0.64 + r * 0.38, Math.sin(an) * r * 0.64);
+          g.arc(Math.cos(an) * r * 0.64, Math.sin(an) * r * 0.64, r * 0.38, 0, Math.PI * 2);
+        }
+      },
+      0.012,
+    );
     const a = smooth((ek - 0.3) / 0.5);
-    for (const [dx, dy] of [[-0.3, -0.1], [0.25, -0.2], [0, 0.22]]) dot(g, dx * r, dy * r, r * 0.09 * a, pal.orange);
+    for (const [dx, dy] of [
+      [-0.3, -0.1],
+      [0.25, -0.2],
+      [0, 0.22],
+    ])
+      dot(g, dx * r, dy * r, r * 0.09 * a, pal.orange);
     g.restore();
   });
 }
 
 /** A pink trumpet flower with blue stamens on one curved stem, and two lime leaves. */
 function trumpet(g: CanvasRenderingContext2D, e: number, pal: Palette) {
-  for (const s of [-1, 1]) leaf(g, 0, 0.05, s * lerp(0.4, 1.15, e), 0.62 * lerp(0.6, 1, e), 0.2, 110 + s, s < 0 ? pal.lime : pal.olive);
+  for (const s of [-1, 1])
+    leaf(g, 0, 0.05, s * lerp(0.4, 1.15, e), 0.62 * lerp(0.6, 1, e), 0.2, 110 + s, s < 0 ? pal.lime : pal.olive);
   const hx = 0.14;
   const hy = -1.0 * lerp(0.85, 1, e);
   stem(g, 0, 0.05, -0.08, hy * 0.5, hx, hy, pal.olive, 0.034);
@@ -409,7 +496,17 @@ const VASE: VaseSpec[] = [
     // Tall blue cylinder with a cream band and dots
     mouth: 1.55,
     draw(g, pal) {
-      const path = () => jag(g, [[-0.31, -1.55], [0.31, -1.55], [0.32, 0], [-0.32, 0]], 1);
+      const path = () =>
+        jag(
+          g,
+          [
+            [-0.31, -1.55],
+            [0.31, -1.55],
+            [0.32, 0],
+            [-0.32, 0],
+          ],
+          1,
+        );
       inked(g, pal.blue, path);
       g.save();
       path();
@@ -427,7 +524,20 @@ const VASE: VaseSpec[] = [
     mouth: 1.2,
     draw(g, pal) {
       const belly = () => jag(g, ellipsePts(0, -0.52, 0.5, 0.54, 64, 2), 2, 0.004);
-      const neck = () => jag(g, [[-0.13, -1.1], [0.13, -1.1], [0.15, -0.95], [0.3, -0.85], [-0.3, -0.85], [-0.15, -0.95]], 3, 0.004);
+      const neck = () =>
+        jag(
+          g,
+          [
+            [-0.13, -1.1],
+            [0.13, -1.1],
+            [0.15, -0.95],
+            [0.3, -0.85],
+            [-0.3, -0.85],
+            [-0.15, -0.95],
+          ],
+          3,
+          0.004,
+        );
       inkedAll(g, pal.pink, [belly, neck]);
       g.save();
       belly();
@@ -445,7 +555,22 @@ const VASE: VaseSpec[] = [
         g.stroke();
       }
       g.restore();
-      inked(g, pal.cream, () => jag(g, [[-0.19, -1.2], [0.19, -1.2], [0.19, -1.09], [-0.19, -1.09]], 4), 0.01);
+      inked(
+        g,
+        pal.cream,
+        () =>
+          jag(
+            g,
+            [
+              [-0.19, -1.2],
+              [0.19, -1.2],
+              [0.19, -1.09],
+              [-0.19, -1.09],
+            ],
+            4,
+          ),
+        0.01,
+      );
     },
     plant: cupFlower,
   },
@@ -453,7 +578,17 @@ const VASE: VaseSpec[] = [
     // Orange ribbed vase with cream stripes
     mouth: 1.2,
     draw(g, pal) {
-      const path = () => jag(g, [[-0.36, -1.2], [0.36, -1.2], [0.33, 0], [-0.33, 0]], 5);
+      const path = () =>
+        jag(
+          g,
+          [
+            [-0.36, -1.2],
+            [0.36, -1.2],
+            [0.33, 0],
+            [-0.33, 0],
+          ],
+          5,
+        );
       inked(g, pal.orange, path);
       g.save();
       path();
@@ -470,14 +605,26 @@ const VASE: VaseSpec[] = [
     // Lilac and cream checkerboard pot
     mouth: 0.78,
     draw(g, pal) {
-      const path = () => jag(g, [[-0.48, -0.78], [0.48, -0.78], [0.36, 0], [-0.36, 0]], 6);
+      const path = () =>
+        jag(
+          g,
+          [
+            [-0.48, -0.78],
+            [0.48, -0.78],
+            [0.36, 0],
+            [-0.36, 0],
+          ],
+          6,
+        );
       inked(g, pal.cream, path);
       g.save();
       path();
       g.clip();
       g.fillStyle = pal.lilac;
       const n = 6;
-      for (let r = 0; r < 4; r++) for (let c = 0; c < n; c++) if ((r + c) % 2 === 0) g.fillRect(-0.5 + (c * 1.0) / n, -0.78 + r * 0.2, 1.0 / n, 0.2);
+      for (let r = 0; r < 4; r++)
+        for (let c = 0; c < n; c++)
+          if ((r + c) % 2 === 0) g.fillRect(-0.5 + (c * 1.0) / n, -0.78 + r * 0.2, 1.0 / n, 0.2);
       g.restore();
     },
     plant: poms,
@@ -487,8 +634,25 @@ const VASE: VaseSpec[] = [
     mouth: 0.32,
     draw(g, pal) {
       inkedAll(g, pal.blue, [
-        () => jag(g, [[-0.14, 0], [0.14, 0], [0.16, -0.06], [-0.16, -0.06]], 7, 0.004),
-        () => jag(g, ellipsePts(0, -0.32, 0.38, 0.3, 40, 8).filter(([, y]) => y >= -0.32), 8, 0.004),
+        () =>
+          jag(
+            g,
+            [
+              [-0.14, 0],
+              [0.14, 0],
+              [0.16, -0.06],
+              [-0.16, -0.06],
+            ],
+            7,
+            0.004,
+          ),
+        () =>
+          jag(
+            g,
+            ellipsePts(0, -0.32, 0.38, 0.3, 40, 8).filter(([, y]) => y >= -0.32),
+            8,
+            0.004,
+          ),
       ]);
       g.fillStyle = pal.cream;
       g.fillRect(-0.38, -0.34, 0.76, 0.05);
@@ -498,7 +662,16 @@ const VASE: VaseSpec[] = [
 ];
 
 /** Draw vase `i` standing at (x, baseY) with its plant at `bloom`; `lean` is the sway in radians. */
-export function drawVase(g: CanvasRenderingContext2D, pal: Palette, i: number, x: number, baseY: number, u: number, bloom: number, lean: number) {
+export function drawVase(
+  g: CanvasRenderingContext2D,
+  pal: Palette,
+  i: number,
+  x: number,
+  baseY: number,
+  u: number,
+  bloom: number,
+  lean: number,
+) {
   const spec = VASE[i];
   g.save();
   g.translate(x, baseY);

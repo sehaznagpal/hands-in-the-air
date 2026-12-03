@@ -72,7 +72,10 @@ function drive(sig: HandSignals, ctl: HandController, t0: number, frames: number
   let t = t0;
   for (let i = 0; i < frames; i++) {
     t += 1 / 30;
-    sig.update(poses(i).map((p) => mockHand(p)), t);
+    sig.update(
+      poses(i).map((p) => mockHand(p)),
+      t,
+    );
     ctl.update(sig, 1 / 30);
   }
   return t;

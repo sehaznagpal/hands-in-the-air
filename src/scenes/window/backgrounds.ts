@@ -26,7 +26,12 @@ export function loadPhoto(url: string) {
 }
 
 /** Draw an image so it covers the area, centred, keeping its proportions. */
-export function coverImage(g: CanvasRenderingContext2D, img: CanvasImageSource & { width: number; height: number }, w: number, h: number) {
+export function coverImage(
+  g: CanvasRenderingContext2D,
+  img: CanvasImageSource & { width: number; height: number },
+  w: number,
+  h: number,
+) {
   const k = Math.max(w / img.width, h / img.height);
   g.drawImage(img, (w - img.width * k) / 2, (h - img.height * k) / 2, img.width * k, img.height * k);
 }

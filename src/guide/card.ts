@@ -46,7 +46,9 @@ export function buildHelpCard(sceneId: string, fallback: string): HelpCard {
     note.textContent = 'No camera? Click a marble, then click a shelf.';
     note.setAttribute('aria-hidden', 'true');
     el.append(
-      srOnly('Pinch your thumb and index finger to grab a marble. Put each marble on the shelf with the same marble. Open your fingers to drop it. A wrong shelf or a dropped marble costs a life; you have 5 lives. No camera? Click a marble, then click a shelf.'),
+      srOnly(
+        'Pinch your thumb and index finger to grab a marble. Put each marble on the shelf with the same marble. Open your fingers to drop it. A wrong shelf or a dropped marble costs a life; you have 5 lives. No camera? Click a marble, then click a shelf.',
+      ),
       grid,
       note,
     );
@@ -62,15 +64,31 @@ export function buildHelpCard(sceneId: string, fallback: string): HelpCard {
     note.textContent = 'No camera? Drag with your mouse to wipe.';
     note.setAttribute('aria-hidden', 'true');
     el.append(
-      srOnly('Wipe the glass with your open palm. Draw on the window with one finger. Leave it and it fogs up again. No camera? Drag with your mouse to wipe.'),
+      srOnly(
+        'Wipe the glass with your open palm. Draw on the window with one finger. Leave it and it fogs up again. No camera? Drag with your mouse to wipe.',
+      ),
       grid,
       note,
     );
     return { el, cells };
   }
   const LISTS: Record<string, { lines: string[]; note: string }> = {
-    eyes: { lines: ['Move your hand and she watches it', 'Show two hands and each eye picks one', "Get close and she'll notice"], note: 'No camera? Move your mouse.' },
-    bloom: { lines: ['Move your hand left and right to bloom a vase', 'Move away and it closes back', 'Pinch to keep it blooming'], note: 'No camera? Hover to bloom, click to keep.' },
+    eyes: {
+      lines: [
+        'Move your hand and she watches it',
+        'Show two hands and each eye picks one',
+        "Get close and she'll notice",
+      ],
+      note: 'No camera? Move your mouse.',
+    },
+    bloom: {
+      lines: [
+        'Move your hand left and right to bloom a vase',
+        'Move away and it closes back',
+        'Pinch to keep it blooming',
+      ],
+      note: 'No camera? Hover to bloom, click to keep.',
+    },
   };
   const list = LISTS[sceneId];
   if (list) {

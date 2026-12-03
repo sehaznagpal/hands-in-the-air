@@ -9,7 +9,20 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Plugin } from 'vite';
-import { AUTHOR, GAMES, GITHUB, LINKEDIN, OG_IMAGE, OG_IMAGE_ALT, PORTFOLIO, ROUTES, routeByPath, SITE, SITE_NAME, type RouteInfo } from '../src/routes';
+import {
+  AUTHOR,
+  GAMES,
+  GITHUB,
+  LINKEDIN,
+  OG_IMAGE,
+  OG_IMAGE_ALT,
+  PORTFOLIO,
+  ROUTES,
+  routeByPath,
+  SITE,
+  SITE_NAME,
+  type RouteInfo,
+} from '../src/routes';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const canonical = (r: RouteInfo) => (r.path === '/' ? `${SITE}/` : `${SITE}${r.path}`);
@@ -93,15 +106,24 @@ export function cardsHtml() {
 export function applyRoute(html: string, r: RouteInfo) {
   const isGame = !!r.name;
   let out = html.replace(/<!--seo:start-->[\s\S]*?<!--seo:end-->/, () => headBlock(r));
-  out = out.replace(/<!--page-h1-->[\s\S]*?<!--\/page-h1-->/, () => `<!--page-h1-->${isGame ? `<h1 id="game-title" class="sr-only">${esc(r.name)}</h1>` : ''}<!--/page-h1-->`);
+  out = out.replace(
+    /<!--page-h1-->[\s\S]*?<!--\/page-h1-->/,
+    () => `<!--page-h1-->${isGame ? `<h1 id="game-title" class="sr-only">${esc(r.name)}</h1>` : ''}<!--/page-h1-->`,
+  );
   out = out.replace(/<!--cards-->[\s\S]*?<!--\/cards-->/, () => `<!--cards-->${cardsHtml()}<!--/cards-->`);
   // Exactly one <h1> in the file: the title of the page that is shown; the other title is a plain paragraph.
   const heading = (id: string, active: boolean) => {
-    out = out.replace(new RegExp(`<(h1|p)( id="${id}"[^>]*)>([\\s\\S]*?)</\\1>`), (_m, _t, attrs, inner) => `<${active ? 'h1' : 'p'}${attrs}>${inner}</${active ? 'h1' : 'p'}>`);
+    out = out.replace(
+      new RegExp(`<(h1|p)( id="${id}"[^>]*)>([\\s\\S]*?)</\\1>`),
+      (_m, _t, attrs, inner) => `<${active ? 'h1' : 'p'}${attrs}>${inner}</${active ? 'h1' : 'p'}>`,
+    );
   };
   heading('welcome-title', r.id === 'welcome');
   heading('about-title', r.id === 'about');
-  out = out.replace(/<section id="(welcome|about)"([^>]*?)(\s+hidden)?>/g, (_m, id, attrs) => `<section id="${id}"${attrs}${r.id === id ? '' : ' hidden'}>`);
+  out = out.replace(
+    /<section id="(welcome|about)"([^>]*?)(\s+hidden)?>/g,
+    (_m, id, attrs) => `<section id="${id}"${attrs}${r.id === id ? '' : ' hidden'}>`,
+  );
   return out;
 }
 
@@ -120,8 +142,13 @@ export function seoPlugin(): Plugin {
       // Only a real build re-dates the sitemap; the dev server and the tests leave the file alone.
       if (!building) return;
       const date = new Date().toISOString().slice(0, 10);
-      const urls = ROUTES.map((r) => `  <url>\n    <loc>${canonical(r)}</loc>\n    <lastmod>${date}</lastmod>\n  </url>`).join('\n');
-      writeFileSync(join(root, 'public', 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
+      const urls = ROUTES.map(
+        (r) => `  <url>\n    <loc>${canonical(r)}</loc>\n    <lastmod>${date}</lastmod>\n  </url>`,
+      ).join('\n');
+      writeFileSync(
+        join(root, 'public', 'sitemap.xml'),
+        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
+      );
     },
     transformIndexHtml: {
       order: 'pre',

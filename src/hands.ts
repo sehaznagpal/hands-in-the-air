@@ -2,14 +2,7 @@
  * Hand signals: smoothing, finger state, pinch, openness, presence and events.
  * Framework-free: no DOM, no MediaPipe. Feed it mirrored RawHand[] and a clock.
  */
-import {
-  FINGERS,
-  FINGERTIP_INDEX,
-  type FingerName,
-  type HandLabel,
-  type Landmark,
-  type RawHand,
-} from './types';
+import { FINGERS, FINGERTIP_INDEX, type FingerName, type HandLabel, type Landmark, type RawHand } from './types';
 
 // ---------------------------------------------------------------- smoothing
 

@@ -255,7 +255,10 @@ function setMeta(r: RouteInfo) {
   set('meta[name="twitter:title"]', 'content', r.title);
   set('meta[name="twitter:description"]', 'content', r.description);
   // One <h1> per page: the visible title carries it; the game title is a hidden heading.
-  for (const [id, on] of [['welcome-title', r.id === 'welcome'], ['about-title', r.id === 'about']] as const) {
+  for (const [id, on] of [
+    ['welcome-title', r.id === 'welcome'],
+    ['about-title', r.id === 'about'],
+  ] as const) {
     const el = document.getElementById(id);
     if (!el) continue;
     if (on) {
@@ -329,7 +332,10 @@ app.addEventListener('click', (e) => {
 
 toggle.addEventListener('keydown', (e) => {
   if (!unlocked) return;
-  const at = Math.max(0, tabs.findIndex((t) => t.i === sceneIndex));
+  const at = Math.max(
+    0,
+    tabs.findIndex((t) => t.i === sceneIndex),
+  );
   const n = tabs.length;
   let next = -1;
   if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (at + 1) % n;

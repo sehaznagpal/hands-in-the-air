@@ -3,7 +3,8 @@ import { GuideCell, drawGuideHand, handPoints } from './cell';
 import { PINCH } from './poses';
 import type { State } from './timeline';
 
-const css = (name: string, fallback: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+const css = (name: string, fallback: string) =>
+  getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 const ease = (x: number) => clamp01(x) * clamp01(x) * (3 - 2 * clamp01(x));
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
@@ -28,7 +29,15 @@ function badge(cell: GuideCell, text: string) {
   cell.frame.append(b);
 }
 
-const state = (x: number, y: number, blend: number, alpha = 1): State => ({ x, y, rotation: 0, scale: 1, blend, v: 0, alpha });
+const state = (x: number, y: number, blend: number, alpha = 1): State => ({
+  x,
+  y,
+  rotation: 0,
+  scale: 1,
+  blend,
+  v: 0,
+  alpha,
+});
 
 export function createSortCells(): GuideCell[] {
   const orange = css('--orange', '#c84a12');

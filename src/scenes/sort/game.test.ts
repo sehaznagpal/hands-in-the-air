@@ -3,7 +3,7 @@ import { groupOf, PinchHold, SortGame, TUNING } from './game';
 
 function rng(seed = 3) {
   let s = seed;
-  return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 2 ** 32);
+  return () => (s = (s * 1664525 + 1013904223) >>> 0) / 2 ** 32;
 }
 
 function make(seed = 3) {
@@ -26,7 +26,8 @@ function play(seconds: number, react: number, carry: number, seed = 3) {
     const m = g.active;
     if (m && m.mode === 'fall' && seen !== m.id) seen = m.id;
     if (!bot && m && m.mode === 'fall') {
-      if (seen === m.id && m.y > g.chuteY + g.r + 20 + react * 40 && g.grabAt(m.x, m.y)) bot = { m, t: 0, from: { x: m.x, y: m.y } };
+      if (seen === m.id && m.y > g.chuteY + g.r + 20 + react * 40 && g.grabAt(m.x, m.y))
+        bot = { m, t: 0, from: { x: m.x, y: m.y } };
     }
     if (bot) {
       bot.t += dt;
@@ -118,7 +119,22 @@ describe('sort game', () => {
     const s = g.shelves[0];
     const oldStyle = s.style;
     for (let n = 0; n < TUNING.SLOTS; n++) {
-      const m = { id: 100 + n, style: s.style, x: s.x, y: s.y - 2 * g.r, vx: 0, vy: 0, angle: 0, mode: 'fall' as const, t: 0, sx: 0, sy: 0, shelf: -1, slot: -1, scale: 1 };
+      const m = {
+        id: 100 + n,
+        style: s.style,
+        x: s.x,
+        y: s.y - 2 * g.r,
+        vx: 0,
+        vy: 0,
+        angle: 0,
+        mode: 'fall' as const,
+        t: 0,
+        sx: 0,
+        sy: 0,
+        shelf: -1,
+        slot: -1,
+        scale: 1,
+      };
       g.marbles.push(m);
       g.grabAt(m.x, m.y);
       g.moveHeld(s.x, s.y - 2 * g.r);
@@ -155,7 +171,13 @@ describe('sort game', () => {
 
   it('allows 1 marble, then 2 from 30 points and 3 from 60', () => {
     const g = make(4);
-    for (const [score, max] of [[0, 1], [29, 1], [30, 2], [59, 2], [60, 3]]) {
+    for (const [score, max] of [
+      [0, 1],
+      [29, 1],
+      [30, 2],
+      [59, 2],
+      [60, 3],
+    ]) {
       g.start();
       g.score = score;
       g.lives = 99;
@@ -188,7 +210,22 @@ describe('designs', () => {
       for (let round = 0; round < 6; round++) {
         const s = g.shelves[round % 3];
         for (let n = 0; n < TUNING.SLOTS; n++) {
-          const m = { id: 500 + round * 10 + n, style: s.style, x: s.x, y: s.y - 2 * g.r, vx: 0, vy: 0, angle: 0, mode: 'fall' as const, t: 0, sx: 0, sy: 0, shelf: -1, slot: -1, scale: 1 };
+          const m = {
+            id: 500 + round * 10 + n,
+            style: s.style,
+            x: s.x,
+            y: s.y - 2 * g.r,
+            vx: 0,
+            vy: 0,
+            angle: 0,
+            mode: 'fall' as const,
+            t: 0,
+            sx: 0,
+            sy: 0,
+            shelf: -1,
+            slot: -1,
+            scale: 1,
+          };
           g.marbles.push(m);
           g.grabAt(m.x, m.y);
           g.moveHeld(s.x, s.y - 2 * g.r);

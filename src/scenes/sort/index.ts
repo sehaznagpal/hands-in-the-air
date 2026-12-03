@@ -7,7 +7,8 @@ const BEST_KEY = 'sort-best';
 /** Confetti colours for a full shelf. */
 const CONFETTI = ['#c84a12', '#0a3699', '#f2b63a', '#e0549a'];
 
-const css = (name: string, fallback: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+const css = (name: string, fallback: string) =>
+  getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
 
 interface Hand {
   /** Whether the fingers were pinched last frame, to spot a fresh pinch. */
@@ -17,7 +18,8 @@ interface Hand {
 
 /** Sort: pinch marbles out of the air and put each on the shelf of its colour family. */
 export class SortScene implements Scene {
-  readonly help = 'Put each marble on the shelf with the same marble. Pinch to grab it, open your fingers to drop it. A wrong shelf or a dropped marble costs a life (5 lives).';
+  readonly help =
+    'Put each marble on the shelf with the same marble. Pinch to grab it, open your fingers to drop it. A wrong shelf or a dropped marble costs a life (5 lives).';
 
   private ctx!: SceneContext;
   private game = new SortGame();
@@ -116,7 +118,10 @@ export class SortScene implements Scene {
    */
   private readHands(hands: HandSignals, dt: number) {
     const game = this.game;
-    for (const [key, side] of [['L', hands.left], ['R', hands.right]] as const) {
+    for (const [key, side] of [
+      ['L', hands.left],
+      ['R', hands.right],
+    ] as const) {
       const st = side.state;
       const h = this.hands[key];
       const present = st.present && st.landmarks.length > 8;
@@ -222,7 +227,8 @@ export class SortScene implements Scene {
 
     // Shelves, with a label marble and a pattern mark each.
     game.shelves.forEach((s, k) => {
-      const wobble = s.cheer > 0 ? Math.sin(s.cheer * 30) * 2 : s.shake > 0 ? Math.sin(s.shake * 60) * 5 * (s.shake / 0.45) : 0;
+      const wobble =
+        s.cheer > 0 ? Math.sin(s.cheer * 30) * 2 : s.shake > 0 ? Math.sin(s.shake * 60) * 5 * (s.shake / 0.45) : 0;
       g.strokeStyle = this.orange;
       g.lineWidth = 4;
       g.beginPath();
@@ -244,7 +250,22 @@ export class SortScene implements Scene {
       }
       g.globalAlpha = 1;
       // The label marble below the shelf, centred, shows which design belongs here.
-      const label: Marble = { id: -1 - k, style: s.style, x: s.x, y: s.y + r * 2.1, vx: 0, vy: 0, angle: 0, mode: 'placed', t: 0, sx: 0, sy: 0, shelf: -1, slot: -1, scale: 1 };
+      const label: Marble = {
+        id: -1 - k,
+        style: s.style,
+        x: s.x,
+        y: s.y + r * 2.1,
+        vx: 0,
+        vy: 0,
+        angle: 0,
+        mode: 'placed',
+        t: 0,
+        sx: 0,
+        sy: 0,
+        shelf: -1,
+        slot: -1,
+        scale: 1,
+      };
       this.drawMarble(g, label, d);
       if (s.cheer > 0) {
         g.strokeStyle = this.orange;
@@ -281,7 +302,11 @@ export class SortScene implements Scene {
     const m = game.active;
     if (game.state !== 'play' || !game.firstMarble || !m) return;
     let text = 'Pinch to grab it';
-    if (m.mode === 'held') text = game.hover >= 0 && game.shelves[game.hover].style === m.style ? 'Open your fingers to drop' : 'Match the marble';
+    if (m.mode === 'held')
+      text =
+        game.hover >= 0 && game.shelves[game.hover].style === m.style
+          ? 'Open your fingers to drop'
+          : 'Match the marble';
     else if (m.mode !== 'fall') return;
     g.font = '500 20px "Clash Grotesk", sans-serif';
     const w = g.measureText(text).width + 28;

@@ -51,9 +51,7 @@ export async function startCamera(video: HTMLVideoElement): Promise<Camera> {
   try {
     await video.play();
     if (!video.videoWidth) {
-      await new Promise<void>((resolve) =>
-        video.addEventListener('loadeddata', () => resolve(), { once: true }),
-      );
+      await new Promise<void>((resolve) => video.addEventListener('loadeddata', () => resolve(), { once: true }));
     }
   } catch {
     stop();

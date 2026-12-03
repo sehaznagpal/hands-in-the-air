@@ -6,7 +6,8 @@ import { createWindowCells } from './guide/windowcells';
 import { blendPose, FIST, HAND_CENTER, OPEN_PALM, type Pose } from './guide/poses';
 import { drawSkeleton } from './skeleton';
 
-const css = (name: string, fallback: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+const css = (name: string, fallback: string) =>
+  getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
 
 /** ?guide=1: the guide cells large, plus the pose sheet with landmark numbers. No scene, no camera. */
 export function showGuide() {

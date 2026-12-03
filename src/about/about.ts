@@ -33,7 +33,12 @@ function startPhotoSkeleton(canvas: HTMLCanvasElement, img: HTMLImageElement) {
     const dh = img.naturalHeight * k;
     const ox = (w - dw) / 2;
     const oy = (h - dh) * PHOTO_FOCUS_Y;
-    for (const hand of hands) drawSkeleton(g, hand.map(([x, y]) => ({ x: ox + x * dw, y: oy + y * dh })), orange);
+    for (const hand of hands)
+      drawSkeleton(
+        g,
+        hand.map(([x, y]) => ({ x: ox + x * dw, y: oy + y * dh })),
+        orange,
+      );
   };
   new ResizeObserver(draw).observe(canvas);
   img.addEventListener('load', draw);
@@ -50,7 +55,10 @@ export class About {
 
   /** The cards are real links in the page's HTML; this adds each one's looping preview. */
   constructor(entries: SceneEntry[]) {
-    startPhotoSkeleton(document.getElementById('about-skeleton') as HTMLCanvasElement, document.getElementById('about-img') as HTMLImageElement);
+    startPhotoSkeleton(
+      document.getElementById('about-skeleton') as HTMLCanvasElement,
+      document.getElementById('about-img') as HTMLImageElement,
+    );
     const previews = createPreviews();
     const links = this.list.querySelectorAll<HTMLAnchorElement>('a.about-card');
     for (const entry of entries) {

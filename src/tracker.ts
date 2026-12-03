@@ -12,10 +12,7 @@ export interface HandTracker {
 
 const base = import.meta.env.BASE_URL;
 
-async function create(
-  fileset: Awaited<ReturnType<typeof FilesetResolver.forVisionTasks>>,
-  delegate: 'GPU' | 'CPU',
-) {
+async function create(fileset: Awaited<ReturnType<typeof FilesetResolver.forVisionTasks>>, delegate: 'GPU' | 'CPU') {
   return HandLandmarker.createFromOptions(fileset, {
     baseOptions: { modelAssetPath: `${base}models/hand_landmarker.task`, delegate },
     runningMode: 'VIDEO',

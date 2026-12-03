@@ -92,7 +92,15 @@ export function handPoints(w: number, h: number, s: State, size = 0.5, target: P
 }
 
 /** Draw a guide hand from a timeline state. */
-export function drawGuideHand(g: CanvasRenderingContext2D, w: number, h: number, s: State, tip: string, size = 0.5, target: Pose = FIST) {
+export function drawGuideHand(
+  g: CanvasRenderingContext2D,
+  w: number,
+  h: number,
+  s: State,
+  tip: string,
+  size = 0.5,
+  target: Pose = FIST,
+) {
   g.save();
   g.globalAlpha = s.alpha;
   drawSkeleton(g, handPoints(w, h, s, size, target), tip);

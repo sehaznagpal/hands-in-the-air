@@ -26,7 +26,15 @@ export interface State {
 }
 
 const ease = (x: number) => x * x * (3 - 2 * x);
-const full = (k: Keyframe): State => ({ x: k.x, y: k.y, rotation: k.rotation ?? 0, scale: k.scale ?? 1, blend: k.blend ?? 0, v: k.v ?? 0, alpha: k.alpha ?? 1 });
+const full = (k: Keyframe): State => ({
+  x: k.x,
+  y: k.y,
+  rotation: k.rotation ?? 0,
+  scale: k.scale ?? 1,
+  blend: k.blend ?? 0,
+  v: k.v ?? 0,
+  alpha: k.alpha ?? 1,
+});
 
 export class Timeline {
   constructor(
