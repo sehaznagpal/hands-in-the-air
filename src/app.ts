@@ -207,8 +207,8 @@ async function openGame(index: number) {
 // ------------------------------------------------- scene tabs and routing
 
 const toggle = $('scene-toggle');
-/** The tabs: every playable game, in card order. */
-const tabs = scenes.map((s, i) => ({ s, i })).filter((t) => !t.s.soon);
+/** The tabs: every game, in card order. */
+const tabs = scenes.map((s, i) => ({ s, i }));
 const toggleButtons = tabs.map(({ s, i }) => {
   const b = document.createElement('button');
   b.type = 'button';

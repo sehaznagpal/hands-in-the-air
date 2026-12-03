@@ -353,7 +353,6 @@ button:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
   border-radius: 999px;
 }
 
-.pill .soon { margin-left: 6px; font-size: 10px; line-height: 1; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.7; }
 
 /* Display headings: orange with a blue offset. */
 .display {
@@ -505,20 +504,8 @@ button:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
   letter-spacing: -0.02em;
   text-transform: uppercase;
 }
-.about-card:not(.soon):hover { transform: translateY(-4px); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.22); }
+.about-card:hover { transform: translateY(-4px); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.22); }
 .about-card:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
-.about-card.soon { cursor: default; opacity: 0.55; box-shadow: none; }
-.about-card .soon-tag {
-  position: absolute;
-  top: 18px;
-  right: 18px;
-  padding: 1px 8px;
-  font-size: 11px;
-  line-height: 18px;
-  color: var(--blue);
-  background: var(--bg);
-  border-radius: 999px;
-}
 @keyframes fade-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
 @media (max-width: 900px) {

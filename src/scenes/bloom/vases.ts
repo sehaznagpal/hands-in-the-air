@@ -497,9 +497,6 @@ const VASE: VaseSpec[] = [
   },
 ];
 
-/** The tallest point of any vase and plant, in units (for layout). */
-export const TALLEST = 3.1;
-
 /** Draw vase `i` standing at (x, baseY) with its plant at `bloom`; `lean` is the sway in radians. */
 export function drawVase(g: CanvasRenderingContext2D, pal: Palette, i: number, x: number, baseY: number, u: number, bloom: number, lean: number) {
   const spec = VASE[i];

@@ -55,7 +55,7 @@ export class About {
     const links = this.list.querySelectorAll<HTMLAnchorElement>('a.about-card');
     for (const entry of entries) {
       const card = links[this.cards.length] as HTMLAnchorElement | undefined;
-      if (!card || entry.soon) continue;
+      if (!card) continue;
       const cell = previews[entry.id];
       if (cell) {
         cell.el.setAttribute('aria-hidden', 'true');
