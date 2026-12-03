@@ -5,7 +5,8 @@ import { drawGrain, drawLedge, drawVase, layoutRow, vasePalette, VASES, type Pal
 
 /** Blooming Flowers: five vases on a ledge; the plant nearest your hand blooms and closes again when you move on. */
 export class BloomScene implements Scene {
-  readonly help = 'Move your hand left and right to bloom a vase. Move away and it closes back. Pinch to keep it blooming. No camera? Hover to bloom, click to keep.';
+  readonly help =
+    'Move your hand left and right to bloom a vase. Move away and it closes back. Pinch to keep it blooming. No camera? Hover to bloom, click to keep.';
 
   private ctx!: SceneContext;
   private pal!: Palette;
@@ -85,7 +86,8 @@ export class BloomScene implements Scene {
         }
         this.pinchWas[st.label] = st.pinching;
       }
-      for (const lab of ['Left', 'Right'] as const) if (!(lab === 'Left' ? hands.left : hands.right).state.present) this.pinchWas[lab] = false;
+      for (const lab of ['Left', 'Right'] as const)
+        if (!(lab === 'Left' ? hands.left : hands.right).state.present) this.pinchWas[lab] = false;
     } else if (this.mouseX !== null) {
       xs.push(this.mouseX);
     }
@@ -114,7 +116,8 @@ export class BloomScene implements Scene {
     const r = this.row;
     drawLedge(g, this.pal, 0, r.ledgeTop, W, H - r.ledgeTop);
     const t = this.time;
-    const party = this.celebrate >= 0 && this.celebrate < TUNING.CELEBRATE_TIME + 1.2 ? 1 : this.celebrate >= 0 ? 0.3 : 0;
+    const party =
+      this.celebrate >= 0 && this.celebrate < TUNING.CELEBRATE_TIME + 1.2 ? 1 : this.celebrate >= 0 ? 0.3 : 0;
     for (let i = 0; i < VASES; i++) {
       const calm = Math.sin(t * 1.1 + i * 1.7) * 0.015;
       const w = (this.wiggle[i] / TUNING.WIGGLE_TIME) * Math.sin(t * 22 + i) * 0.05;

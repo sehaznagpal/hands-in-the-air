@@ -6,7 +6,7 @@ import { TUNING } from './tuning';
 /** Deterministic random numbers so runs are comparable. */
 function rng(seed = 7) {
   let s = seed;
-  return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 2 ** 32);
+  return () => (s = (s * 1664525 + 1013904223) >>> 0) / 2 ** 32;
 }
 
 /** Palm moves 10% of the frame height in 0.3 s; returns the change in ball count one second later. */

@@ -9,11 +9,27 @@
   align-items: flex-start;
   gap: 12px;
 }
-.win-chips { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
-.win-chips .pill, .win-fog { font-size: 14px; line-height: 20px; padding: 3px 12px; }
+.win-chips {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.win-chips .pill,
+.win-fog {
+  font-size: 14px;
+  line-height: 20px;
+  padding: 3px 12px;
+}
 /* Neutral grey chips; the selected one is blue (orange is only for the active top tab). */
-.win-chips .pill { background: rgba(226, 222, 226, 0.88); backdrop-filter: blur(4px); }
-.win-chips .pill[aria-pressed='true'] { background: var(--blue); color: var(--bg); }
+.win-chips .pill {
+  background: rgba(226, 222, 226, 0.88);
+  backdrop-filter: blur(4px);
+}
+.win-chips .pill[aria-pressed='true'] {
+  background: var(--blue);
+  color: var(--bg);
+}
 /* A quiet blue outline button so it does not compete with the selected chip. */
 .win-fog {
   color: var(--blue);
@@ -22,9 +38,21 @@
   box-shadow: none;
   backdrop-filter: blur(4px);
 }
-.win-fog:hover { background: rgba(226, 222, 226, 0.9); transform: translateY(-2px); }
+.win-fog:hover {
+  background: rgba(226, 222, 226, 0.9);
+  transform: translateY(-2px);
+}
 @media (max-width: 760px) {
-  .win-ui { gap: 8px; }
-  .win-chips { gap: 4px; }
-  .win-chips .pill, .win-fog { font-size: 12px; line-height: 16px; padding: 3px 10px; }
+  .win-ui {
+    gap: 8px;
+  }
+  .win-chips {
+    gap: 4px;
+  }
+  .win-chips .pill,
+  .win-fog {
+    font-size: 12px;
+    line-height: 16px;
+    padding: 3px 10px;
+  }
 }

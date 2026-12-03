@@ -44,9 +44,5 @@ export interface SceneEntry {
   id: string;
   /** Label on the scene toggle. */
   name: string;
-  /** URL hash, e.g. #canvas. */
-  hash: string;
-  /** Not built yet: shown as "coming soon" and not clickable. */
-  soon?: boolean;
   create?(): Scene;
 }

@@ -14,10 +14,7 @@ function settle(world: BagWorld, seconds: number) {
 
 /** True if every ball is on the inner side of every wall segment. */
 function allInside(world: BagWorld) {
-  const loop = [
-    ...world.left,
-    ...[...world.right].reverse(),
-  ];
+  const loop = [...world.left, ...[...world.right].reverse()];
   return world.balls.every((b) => {
     const ys = loop.map((p) => p.y);
     return b.y > Math.min(...ys) - 1 && b.y < Math.max(...ys) + 1;
@@ -132,14 +129,22 @@ describe('stress', () => {
   });
 
   it('survives a long drop of the hook with a full bag', () => {
-    for (const [tx, ty] of [[0, 20], [-9, 20], [0, -6], [12, 12]]) {
+    for (const [tx, ty] of [
+      [0, 20],
+      [-9, 20],
+      [0, -6],
+      [12, 12],
+    ]) {
       const w = new BagWorld(() => 0.5);
       fill(w, 25);
       settle(w, 5);
       w.setHookTarget(tx, ty);
       settle(w, 12);
       const poly = outline(w);
-      expect(w.balls.filter((b) => !inPolygon(poly, b.x, b.y)), `target ${tx},${ty}`).toHaveLength(0);
+      expect(
+        w.balls.filter((b) => !inPolygon(poly, b.x, b.y)),
+        `target ${tx},${ty}`,
+      ).toHaveLength(0);
       expect(w.sleeping).toBe(true);
     }
   });

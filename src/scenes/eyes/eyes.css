@@ -12,7 +12,14 @@
   position: absolute;
   inset: 0;
 }
-.eyes-view svg { width: 100%; height: 100%; display: block; }
+.eyes-view svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
 @media (max-width: 640px) {
-  .eyes-stage { top: 64px; bottom: calc(max(var(--edge), env(safe-area-inset-bottom)) + 56px); }
+  .eyes-stage {
+    top: 64px;
+    bottom: calc(max(var(--edge), env(safe-area-inset-bottom)) + 56px);
+  }
 }

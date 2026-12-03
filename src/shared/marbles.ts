@@ -39,34 +39,144 @@ export interface MarbleStyle {
 const RAINBOW = ['#7fe3f2', '#ff9ad5', '#d6f56a', '#8fd0ff', '#c79bff', '#7fe3f2'];
 
 export const STYLES: MarbleStyle[] = [
-  { name: 'aqua bubble', bodyAlpha: 0.3, base: ['rgba(235,252,255,0.55)', 'rgba(120,200,235,0.85)'], rim: 'rgba(60,120,150,0.5)',
-    film: { colors: ['#59e1f0', '#ff8fd0', '#c9f35a', '#6fc4ff', '#59e1f0'], width: 0.38, alpha: 1 }, window: 1, dot: 0.9 },
-  { name: 'rainbow bubble', bodyAlpha: 0.3, base: ['rgba(250,255,250,0.5)', 'rgba(170,215,240,0.85)'], rim: 'rgba(90,110,150,0.45)',
-    film: { colors: RAINBOW, width: 0.4, alpha: 1 }, inner: 3, window: 1, dot: 0.7 },
-  { name: 'crystal bubble', bodyAlpha: 0.5, base: ['rgba(215,225,240,0.75)', 'rgba(85,100,135,0.9)'], rim: 'rgba(30,40,70,0.6)',
-    film: { colors: ['#6f86b8', '#d0a07a', '#8aa4d8', '#a58ac8', '#6f86b8'], width: 0.25, alpha: 0.7 }, stars: 5, glitter: { n: 140, colors: ['#ffffff', '#cfe0ff', '#ffd9b0'], size: [0.006, 0.02], alpha: 0.9 }, twinkle: true, window: 0.8, dot: 0.7 },
-  { name: 'pink iridescent', bodyAlpha: 0.5, base: ['rgba(255,190,230,0.7)', 'rgba(150,70,150,0.85)'], rim: 'rgba(110,40,100,0.5)',
-    swirl: { kind: 'spiral', colors: ['#ff4fb8', '#ff9ad8', '#b46cff', '#ffe0f4', '#ff7a9a'], turns: 3.2, alpha: 0.55, width: 0.2 },
-    film: { colors: ['#ff6fc8', '#9a7bff', '#ffd0ec', '#ff6fc8'], width: 0.28, alpha: 0.9 }, flare: true, window: 0.75, dot: 0.7 },
-  { name: 'blue iridescent', bodyAlpha: 0.5, base: ['rgba(170,235,245,0.7)', 'rgba(50,100,170,0.85)'], rim: 'rgba(30,70,120,0.5)',
-    swirl: { kind: 'spiral', colors: ['#28d6c8', '#5aa0ff', '#b79cff', '#d8fbff', '#3ee0ff'], turns: 3.6, alpha: 0.55, width: 0.2 },
-    film: { colors: ['#3ee0d0', '#6a8dff', '#c8a4ff', '#3ee0d0'], width: 0.28, alpha: 0.9 }, flare: true, window: 0.75, dot: 0.7 },
-  { name: 'pearl bubble', bodyAlpha: 0.92, base: ['rgba(255,244,246,1)', 'rgba(205,190,235,1)'], rim: 'rgba(160,130,190,0.4)',
-    film: { colors: ['#ffd9c8', '#d8c8ff', '#c8ecff', '#ffd9c8'], width: 0.2, alpha: 0.5 }, sheen: 0.3, window: 0.85, dot: 0.5 },
-  { name: 'peach glitter', bodyAlpha: 1, base: ['rgba(255,226,214,1)', 'rgba(240,160,150,1)'], rim: 'rgba(180,90,90,0.45)',
+  {
+    name: 'aqua bubble',
+    bodyAlpha: 0.3,
+    base: ['rgba(235,252,255,0.55)', 'rgba(120,200,235,0.85)'],
+    rim: 'rgba(60,120,150,0.5)',
+    film: { colors: ['#59e1f0', '#ff8fd0', '#c9f35a', '#6fc4ff', '#59e1f0'], width: 0.38, alpha: 1 },
+    window: 1,
+    dot: 0.9,
+  },
+  {
+    name: 'rainbow bubble',
+    bodyAlpha: 0.3,
+    base: ['rgba(250,255,250,0.5)', 'rgba(170,215,240,0.85)'],
+    rim: 'rgba(90,110,150,0.45)',
+    film: { colors: RAINBOW, width: 0.4, alpha: 1 },
+    inner: 3,
+    window: 1,
+    dot: 0.7,
+  },
+  {
+    name: 'crystal bubble',
+    bodyAlpha: 0.5,
+    base: ['rgba(215,225,240,0.75)', 'rgba(85,100,135,0.9)'],
+    rim: 'rgba(30,40,70,0.6)',
+    film: { colors: ['#6f86b8', '#d0a07a', '#8aa4d8', '#a58ac8', '#6f86b8'], width: 0.25, alpha: 0.7 },
+    stars: 5,
+    glitter: { n: 140, colors: ['#ffffff', '#cfe0ff', '#ffd9b0'], size: [0.006, 0.02], alpha: 0.9 },
+    twinkle: true,
+    window: 0.8,
+    dot: 0.7,
+  },
+  {
+    name: 'pink iridescent',
+    bodyAlpha: 0.5,
+    base: ['rgba(255,190,230,0.7)', 'rgba(150,70,150,0.85)'],
+    rim: 'rgba(110,40,100,0.5)',
+    swirl: {
+      kind: 'spiral',
+      colors: ['#ff4fb8', '#ff9ad8', '#b46cff', '#ffe0f4', '#ff7a9a'],
+      turns: 3.2,
+      alpha: 0.55,
+      width: 0.2,
+    },
+    film: { colors: ['#ff6fc8', '#9a7bff', '#ffd0ec', '#ff6fc8'], width: 0.28, alpha: 0.9 },
+    flare: true,
+    window: 0.75,
+    dot: 0.7,
+  },
+  {
+    name: 'blue iridescent',
+    bodyAlpha: 0.5,
+    base: ['rgba(170,235,245,0.7)', 'rgba(50,100,170,0.85)'],
+    rim: 'rgba(30,70,120,0.5)',
+    swirl: {
+      kind: 'spiral',
+      colors: ['#28d6c8', '#5aa0ff', '#b79cff', '#d8fbff', '#3ee0ff'],
+      turns: 3.6,
+      alpha: 0.55,
+      width: 0.2,
+    },
+    film: { colors: ['#3ee0d0', '#6a8dff', '#c8a4ff', '#3ee0d0'], width: 0.28, alpha: 0.9 },
+    flare: true,
+    window: 0.75,
+    dot: 0.7,
+  },
+  {
+    name: 'pearl bubble',
+    bodyAlpha: 0.92,
+    base: ['rgba(255,244,246,1)', 'rgba(205,190,235,1)'],
+    rim: 'rgba(160,130,190,0.4)',
+    film: { colors: ['#ffd9c8', '#d8c8ff', '#c8ecff', '#ffd9c8'], width: 0.2, alpha: 0.5 },
+    sheen: 0.3,
+    window: 0.85,
+    dot: 0.5,
+  },
+  {
+    name: 'peach glitter',
+    bodyAlpha: 1,
+    base: ['rgba(255,226,214,1)', 'rgba(240,160,150,1)'],
+    rim: 'rgba(180,90,90,0.45)',
     swirl: { kind: 'spiral', colors: ['#ffc2a0', '#ffe3cf', '#f59a8a'], turns: 2.2, alpha: 0.75, width: 0.3 },
-    glitter: { n: 420, colors: ['#ffffff', '#fff1c8', '#ffd2dc'], size: [0.008, 0.03], alpha: 0.9 }, twinkle: true, window: 0.85, dot: 0.6 },
-  { name: 'frosted glitter', bodyAlpha: 1, base: ['rgba(240,248,252,1)', 'rgba(170,200,215,1)'], rim: 'rgba(90,120,140,0.45)',
-    shards: 16, glitter: { n: 260, colors: ['#ffffff', '#dff3ff', '#f4e6ff'], size: [0.008, 0.026], alpha: 0.85 }, twinkle: true, window: 0.8, dot: 0.6 },
-  { name: 'sky pearl', bodyAlpha: 1, base: ['rgba(200,232,250,1)', 'rgba(90,170,225,1)'], rim: 'rgba(40,100,160,0.5)',
-    swirl: { kind: 'ripple', colors: ['#eaf7ff', '#5aa8e0', '#b8e0f8'], turns: 14, alpha: 0.5, width: 0.05 }, sheen: 0.25, window: 0.85, dot: 0.6 },
-  { name: 'rose glitter', bodyAlpha: 1, base: ['rgba(255,214,226,1)', 'rgba(240,140,175,1)'], rim: 'rgba(170,70,110,0.4)',
-    glitter: { n: 1500, colors: ['#ffffff', '#ffe8ee', '#ffc4d6', '#fff2c0'], size: [0.008, 0.03], alpha: 0.9 }, twinkle: true, window: 0.85, dot: 0.6 },
-  { name: 'teal metal', bodyAlpha: 1, base: ['rgba(80,200,185,1)', 'rgba(10,95,100,1)'], rim: 'rgba(0,50,60,0.55)',
+    glitter: { n: 420, colors: ['#ffffff', '#fff1c8', '#ffd2dc'], size: [0.008, 0.03], alpha: 0.9 },
+    twinkle: true,
+    window: 0.85,
+    dot: 0.6,
+  },
+  {
+    name: 'frosted glitter',
+    bodyAlpha: 1,
+    base: ['rgba(240,248,252,1)', 'rgba(170,200,215,1)'],
+    rim: 'rgba(90,120,140,0.45)',
+    shards: 16,
+    glitter: { n: 260, colors: ['#ffffff', '#dff3ff', '#f4e6ff'], size: [0.008, 0.026], alpha: 0.85 },
+    twinkle: true,
+    window: 0.8,
+    dot: 0.6,
+  },
+  {
+    name: 'sky pearl',
+    bodyAlpha: 1,
+    base: ['rgba(200,232,250,1)', 'rgba(90,170,225,1)'],
+    rim: 'rgba(40,100,160,0.5)',
+    swirl: { kind: 'ripple', colors: ['#eaf7ff', '#5aa8e0', '#b8e0f8'], turns: 14, alpha: 0.5, width: 0.05 },
+    sheen: 0.25,
+    window: 0.85,
+    dot: 0.6,
+  },
+  {
+    name: 'rose glitter',
+    bodyAlpha: 1,
+    base: ['rgba(255,214,226,1)', 'rgba(240,140,175,1)'],
+    rim: 'rgba(170,70,110,0.4)',
+    glitter: { n: 1500, colors: ['#ffffff', '#ffe8ee', '#ffc4d6', '#fff2c0'], size: [0.008, 0.03], alpha: 0.9 },
+    twinkle: true,
+    window: 0.85,
+    dot: 0.6,
+  },
+  {
+    name: 'teal metal',
+    bodyAlpha: 1,
+    base: ['rgba(80,200,185,1)', 'rgba(10,95,100,1)'],
+    rim: 'rgba(0,50,60,0.55)',
     swirl: { kind: 'spiral', colors: ['#8ff0dc', '#1a8f90', '#e8d890', '#37c4b4'], turns: 3, alpha: 0.6, width: 0.22 },
-    glitter: { n: 260, colors: ['#e6fff8', '#f2d98a', '#7fe0d0'], size: [0.014, 0.06], alpha: 0.95 }, twinkle: true, window: 0.65, dot: 0.5 },
-  { name: 'lilac satin', bodyAlpha: 1, base: ['rgba(228,214,246,1)', 'rgba(160,135,205,1)'], rim: 'rgba(100,75,150,0.45)',
-    swirl: { kind: 'thumb', colors: ['#f4ecff', '#8a6cc0', '#c9b4ea'], turns: 9, alpha: 0.8, width: 0.06 }, sheen: 0.3, window: 0.8, dot: 0.6 },
+    glitter: { n: 260, colors: ['#e6fff8', '#f2d98a', '#7fe0d0'], size: [0.014, 0.06], alpha: 0.95 },
+    twinkle: true,
+    window: 0.65,
+    dot: 0.5,
+  },
+  {
+    name: 'lilac satin',
+    bodyAlpha: 1,
+    base: ['rgba(228,214,246,1)', 'rgba(160,135,205,1)'],
+    rim: 'rgba(100,75,150,0.45)',
+    swirl: { kind: 'thumb', colors: ['#f4ecff', '#8a6cc0', '#c9b4ea'], turns: 9, alpha: 0.8, width: 0.06 },
+    sheen: 0.3,
+    window: 0.8,
+    dot: 0.6,
+  },
 ];
 
 // ---------------------------------------------------------------- helpers
@@ -89,7 +199,8 @@ function layer(d: number): [HTMLCanvasElement, CanvasRenderingContext2D] {
 }
 
 const pick = <T>(list: T[], r: number) => list[Math.floor(r * list.length) % list.length];
-const hasFilter = () => typeof CanvasRenderingContext2D !== 'undefined' && 'filter' in CanvasRenderingContext2D.prototype;
+const hasFilter = () =>
+  typeof CanvasRenderingContext2D !== 'undefined' && 'filter' in CanvasRenderingContext2D.prototype;
 
 function star(g: CanvasRenderingContext2D, x: number, y: number, s: number, fill: string) {
   g.fillStyle = fill;
@@ -128,7 +239,13 @@ function filmRing(d: number, colors: string[], width: number, spin: number) {
   return c;
 }
 
-function swirl(g: CanvasRenderingContext2D, st: NonNullable<MarbleStyle['swirl']>, m: number, R: number, rnd: () => number) {
+function swirl(
+  g: CanvasRenderingContext2D,
+  st: NonNullable<MarbleStyle['swirl']>,
+  m: number,
+  R: number,
+  rnd: () => number,
+) {
   g.save();
   g.lineCap = 'round';
   if (hasFilter()) g.filter = `blur(${Math.max(0.5, R * 0.018)}px)`;
@@ -177,7 +294,13 @@ function swirl(g: CanvasRenderingContext2D, st: NonNullable<MarbleStyle['swirl']
   g.restore();
 }
 
-function glitter(g: CanvasRenderingContext2D, st: NonNullable<MarbleStyle['glitter']>, m: number, R: number, rnd: () => number) {
+function glitter(
+  g: CanvasRenderingContext2D,
+  st: NonNullable<MarbleStyle['glitter']>,
+  m: number,
+  R: number,
+  rnd: () => number,
+) {
   for (let i = 0; i < st.n; i++) {
     const a = rnd() * Math.PI * 2;
     const r = Math.sqrt(rnd()) * R * 0.97;

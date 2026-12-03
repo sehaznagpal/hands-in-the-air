@@ -1,0 +1,7 @@
+# Generated or copied files
+dist
+public
+package-lock.json
+# Markup the build reads with patterns (scripts/seo-plugin.ts), left as written
+index.html
+scripts/og-image.html

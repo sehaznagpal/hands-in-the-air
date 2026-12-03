@@ -1,7 +1,8 @@
 import { GuideCell, drawGuideHand } from './cell';
 import { Timeline } from './timeline';
 
-const css = (name: string, fallback: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+const css = (name: string, fallback: string) =>
+  getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 const smooth = (x: number) => clamp01(x) * clamp01(x) * (3 - 2 * clamp01(x));
 export const HOLD = 0.4;
@@ -65,11 +66,19 @@ function chip(g: CanvasRenderingContext2D, w: number, n: number) {
 }
 
 /** A tapered diamond-lattice bag outline hanging from (hx, hy), tilted by angle. */
-export function miniMesh(g: CanvasRenderingContext2D, hx: number, hy: number, len: number, angle: number, color: string) {
+export function miniMesh(
+  g: CanvasRenderingContext2D,
+  hx: number,
+  hy: number,
+  len: number,
+  angle: number,
+  color: string,
+) {
   const wMax = len * 0.3;
   // Half width along the bag: a narrow neck, a full belly, a rounded bottom.
   const at = (f: number) =>
-    wMax * (f < 0.9 ? Math.sin(Math.min(1, 0.15 + f * 1.3) * Math.PI * 0.5) : Math.cos(((f - 0.9) / 0.1) * Math.PI * 0.5));
+    wMax *
+    (f < 0.9 ? Math.sin(Math.min(1, 0.15 + f * 1.3) * Math.PI * 0.5) : Math.cos(((f - 0.9) / 0.1) * Math.PI * 0.5));
   g.save();
   g.translate(hx, hy);
   g.rotate(angle);

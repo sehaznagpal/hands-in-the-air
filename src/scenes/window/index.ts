@@ -135,7 +135,10 @@ export class WindowScene implements Scene {
     const top = this.ctx.toScreen(0, 0);
     const bottom = this.ctx.toScreen(0, 1);
     const frameH = Math.abs(bottom.y - top.y);
-    for (const [key, side] of [['L', hands.left], ['R', hands.right]] as const) {
+    for (const [key, side] of [
+      ['L', hands.left],
+      ['R', hands.right],
+    ] as const) {
       const st = side.state;
       let next: Stroke | null = null;
       let r = LINE_RADIUS;

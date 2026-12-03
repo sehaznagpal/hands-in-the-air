@@ -18,10 +18,30 @@ export interface HandPose {
 type V = [number, number];
 
 // Template in palm units, hand pointing up, thumb on the left (a right hand).
-const THUMB_OPEN: V[] = [[-0.22, -0.18], [-0.5, -0.4], [-0.78, -0.55], [-1.0, -0.68]];
-const THUMB_FOLD: V[] = [[-0.2, -0.18], [-0.38, -0.42], [-0.3, -0.62], [-0.15, -0.8]];
-const MCP: V[] = [[-0.28, -0.93], [-0.02, -1], [0.22, -0.93], [0.44, -0.78]];
-const DIR: V[] = [[-0.08, -1], [0, -1], [0.06, -1], [0.14, -1]];
+const THUMB_OPEN: V[] = [
+  [-0.22, -0.18],
+  [-0.5, -0.4],
+  [-0.78, -0.55],
+  [-1.0, -0.68],
+];
+const THUMB_FOLD: V[] = [
+  [-0.2, -0.18],
+  [-0.38, -0.42],
+  [-0.3, -0.62],
+  [-0.15, -0.8],
+];
+const MCP: V[] = [
+  [-0.28, -0.93],
+  [-0.02, -1],
+  [0.22, -0.93],
+  [0.44, -0.78],
+];
+const DIR: V[] = [
+  [-0.08, -1],
+  [0, -1],
+  [0.06, -1],
+  [0.14, -1],
+];
 const SEG = [
   [0.42, 0.26, 0.22],
   [0.47, 0.29, 0.24],
@@ -35,7 +55,9 @@ export function buildLandmarks(pose: HandPose, aspect = 16 / 9): Landmark[] {
   const pts: V[] = [[0, 0]];
   const curl = pose.curl;
 
-  const thumb = THUMB_OPEN.map((p, i) => [lerp(p[0], THUMB_FOLD[i][0], curl[0]), lerp(p[1], THUMB_FOLD[i][1], curl[0])] as V);
+  const thumb = THUMB_OPEN.map(
+    (p, i) => [lerp(p[0], THUMB_FOLD[i][0], curl[0]), lerp(p[1], THUMB_FOLD[i][1], curl[0])] as V,
+  );
 
   const fingers: V[][] = MCP.map((mcp, f) => {
     const c = curl[f + 1];

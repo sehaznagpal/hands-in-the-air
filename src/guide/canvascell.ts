@@ -2,14 +2,23 @@ import { FINGERTIP_INDEX } from '../types';
 import { GuideCell, drawGuideHand, handPoints } from './cell';
 import type { State } from './timeline';
 
-const css = (name: string, fallback: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+const css = (name: string, fallback: string) =>
+  getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
 const D = 6;
 const TRAIL = 1.4;
 
 /** Slow figure-eight for one hand; periodic in D seconds, so the loop is seamless. */
 function pose(t: number, cx: number, phase: number): State {
   const a = (t / D) * Math.PI * 2 + phase;
-  return { x: cx + 0.11 * Math.sin(a), y: 0.48 + 0.2 * Math.sin(2 * a), rotation: 0.18 * Math.sin(a), scale: 1, blend: 0, v: 0, alpha: 1 };
+  return {
+    x: cx + 0.11 * Math.sin(a),
+    y: 0.48 + 0.2 * Math.sin(2 * a),
+    rotation: 0.18 * Math.sin(a),
+    scale: 1,
+    blend: 0,
+    v: 0,
+    alpha: 1,
+  };
 }
 
 /** Two hands trace figure-eights; every fingertip leaves a fading trail, left hand blue, right hand orange. */

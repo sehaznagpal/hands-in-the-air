@@ -2,12 +2,19 @@ import { GuideCell, drawGuideHand, handPoints } from './cell';
 import { POINT } from './poses';
 import type { State } from './timeline';
 
-const css = (name: string, fallback: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+const css = (name: string, fallback: string) =>
+  getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 
 const BOKEH: [number, number, number, string][] = [
-  [0.15, 0.3, 0.16, '255,184,107'], [0.35, 0.2, 0.12, '255,90,74'], [0.6, 0.28, 0.18, '255,208,138'], [0.82, 0.22, 0.12, '106,200,255'],
-  [0.5, 0.52, 0.14, '255,122,90'], [0.25, 0.68, 0.2, '255,196,107'], [0.75, 0.64, 0.16, '255,74,106'], [0.9, 0.78, 0.12, '255,208,138'],
+  [0.15, 0.3, 0.16, '255,184,107'],
+  [0.35, 0.2, 0.12, '255,90,74'],
+  [0.6, 0.28, 0.18, '255,208,138'],
+  [0.82, 0.22, 0.12, '106,200,255'],
+  [0.5, 0.52, 0.14, '255,122,90'],
+  [0.25, 0.68, 0.2, '255,196,107'],
+  [0.75, 0.64, 0.16, '255,74,106'],
+  [0.9, 0.78, 0.12, '255,208,138'],
 ];
 
 function badge(cell: GuideCell, text: string) {
@@ -52,7 +59,16 @@ function foggedTile() {
   };
 }
 
-const still = (x: number, y: number, extra: Partial<State> = {}): State => ({ x, y, rotation: 0, scale: 1, blend: 0, v: 0, alpha: 1, ...extra });
+const still = (x: number, y: number, extra: Partial<State> = {}): State => ({
+  x,
+  y,
+  rotation: 0,
+  scale: 1,
+  blend: 0,
+  v: 0,
+  alpha: 1,
+  ...extra,
+});
 
 export function createWindowCells(): GuideCell[] {
   const orange = css('--orange', '#c84a12');

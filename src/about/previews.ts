@@ -6,7 +6,8 @@ import { Timeline, type State } from '../guide/timeline';
 import { TUNING, vaseTargets } from '../scenes/bloom/logic';
 import { drawGrain, drawLedge, drawVase, vasePalette } from '../scenes/bloom/vases';
 
-const css = (name: string, fallback: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+const css = (name: string, fallback: string) =>
+  getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 const ease = (x: number) => clamp01(x) * clamp01(x) * (3 - 2 * clamp01(x));
 
@@ -19,7 +20,16 @@ function lightHand(g: CanvasRenderingContext2D, w: number, h: number, s: State, 
   g.restore();
 }
 
-const still = (x: number, y: number, extra: Partial<State> = {}): State => ({ x, y, rotation: 0, scale: 1, blend: 0, v: 0, alpha: 1, ...extra });
+const still = (x: number, y: number, extra: Partial<State> = {}): State => ({
+  x,
+  y,
+  rotation: 0,
+  scale: 1,
+  blend: 0,
+  v: 0,
+  alpha: 1,
+  ...extra,
+});
 
 const marbleCache = new Map<number, MarbleLayers>();
 function marble(g: CanvasRenderingContext2D, style: number, x: number, y: number, r: number, alpha = 1) {
@@ -83,7 +93,14 @@ function meshPreview() {
     { t: 1, x: 0.27, y: 0.7, v: 0 },
   ]);
   // Marble spots inside the bag, in units of the bag length: bottom row first.
-  const spots = [[-0.14, 0.9], [0, 0.9], [0.14, 0.9], [-0.07, 0.77], [0.07, 0.77], [0, 0.64]];
+  const spots = [
+    [-0.14, 0.9],
+    [0, 0.9],
+    [0.14, 0.9],
+    [-0.07, 0.77],
+    [0.07, 0.77],
+    [0, 0.64],
+  ];
   const styles = [0, 6, 2, 9, 4, 10];
   return new GuideCell({
     duration: D,
@@ -219,8 +236,8 @@ function foggyWindowPreview() {
         const p1 = path(k / segs);
         f.globalAlpha = a;
         f.beginPath();
-        f.moveTo((p0.x * w - wx), (p0.y * h - wy));
-        f.lineTo((p1.x * w - wx), (p1.y * h - wy));
+        f.moveTo(p0.x * w - wx, p0.y * h - wy);
+        f.lineTo(p1.x * w - wx, p1.y * h - wy);
         f.stroke();
       }
       g.save();
@@ -274,7 +291,9 @@ async function loadFigure() {
 /** The whole girl, her pupils following a small moving hand. */
 function eyesPreview() {
   let fig: Awaited<ReturnType<typeof loadFigure>> | null = null;
-  void loadFigure().then((f) => (fig = f)).catch(() => {});
+  void loadFigure()
+    .then((f) => (fig = f))
+    .catch(() => {});
   const D = 6;
   const handAt = (t: number) => {
     const a = (t / D) * Math.PI * 2;
@@ -317,7 +336,7 @@ function bloomPreview() {
   const pal = vasePalette();
   const D = 6;
   const VASE_IDS = [2, 1, 4];
-  const handAt = (t: number) => 0.12 + 0.76 * (0.5 - 0.5 * Math.cos((((t % D) + D) % D) / D * Math.PI * 2));
+  const handAt = (t: number) => 0.12 + 0.76 * (0.5 - 0.5 * Math.cos(((((t % D) + D) % D) / D) * Math.PI * 2));
   const blooms = [0, 0, 0];
   return new GuideCell({
     duration: D,
@@ -346,5 +365,12 @@ function bloomPreview() {
 }
 
 export function createPreviews(): Record<string, GuideCell> {
-  return { canvas: canvasPreview(), mesh: meshPreview(), sort: sortPreview(), window: foggyWindowPreview(), eyes: eyesPreview(), bloom: bloomPreview() };
+  return {
+    canvas: canvasPreview(),
+    mesh: meshPreview(),
+    sort: sortPreview(),
+    window: foggyWindowPreview(),
+    eyes: eyesPreview(),
+    bloom: bloomPreview(),
+  };
 }

@@ -200,7 +200,8 @@ export class BagWorld {
   /** Widest current distance between the two edges. */
   width(): number {
     let w = 0;
-    for (let i = 3; i < LEVELS; i++) w = Math.max(w, Math.hypot(this.left[i].x - this.right[i].x, this.left[i].y - this.right[i].y));
+    for (let i = 3; i < LEVELS; i++)
+      w = Math.max(w, Math.hypot(this.left[i].x - this.right[i].x, this.left[i].y - this.right[i].y));
     return w;
   }
 
@@ -215,8 +216,7 @@ export class BagWorld {
   }
 
   private updateSleep(elapsed: number) {
-    const moving =
-      Math.abs(this.hookTarget.x - this.hook.x) + Math.abs(this.hookTarget.y - this.hook.y) > 1e-3;
+    const moving = Math.abs(this.hookTarget.x - this.hook.x) + Math.abs(this.hookTarget.y - this.hook.y) > 1e-3;
     const speed = this.maxSpeed();
     if (moving || speed > TUNING.settleBelow * 1.5) this.settling = false;
     else if (speed < TUNING.settleBelow) this.settling = true;
@@ -381,7 +381,9 @@ export class BagWorld {
 
   private escaped(b: Ball) {
     const mid = this.left[LEVELS - 1];
-    return Math.abs(b.x - mid.x) > 40 || b.y > this.bottom() + 6 || b.y < this.hook.y - 6 || !Number.isFinite(b.x + b.y);
+    return (
+      Math.abs(b.x - mid.x) > 40 || b.y > this.bottom() + 6 || b.y < this.hook.y - 6 || !Number.isFinite(b.x + b.y)
+    );
   }
 
   private respawn(b: Ball) {
@@ -448,7 +450,7 @@ export class BagWorld {
       }
       // Bending limit: the chain may curve but never fold back on itself.
       if (i < LEVELS - 2) {
-        const seg2 = (i + 1 < NECK_SEGS ? NECK_SEG : body);
+        const seg2 = i + 1 < NECK_SEGS ? NECK_SEG : body;
         for (const chain of [left, right]) this.push(chain[i], chain[i + 2], (seg + seg2) * 0.75, 0.6);
       }
       // Diagonals: a loose rope that keeps the lattice from shearing too far.

@@ -440,7 +440,9 @@ export class SortGame {
     }
     for (const m of this.marbles) this.step(m, dt);
     this.hover = this.held ? this.zoneAt(this.held.x, this.held.y) : -1;
-    this.marbles = this.marbles.filter((m) => !((m.mode === 'splash' || m.mode === 'leave' || m.mode === 'reject') && m.t >= 1));
+    this.marbles = this.marbles.filter(
+      (m) => !((m.mode === 'splash' || m.mode === 'leave' || m.mode === 'reject') && m.t >= 1),
+    );
     if (this.state === 'play') this.checkShelves();
   }
 
@@ -539,7 +541,14 @@ export class SortGame {
         // The cleared shelf takes a new design, different from the other two shelves and from its old one.
         s.style = this.freshStyle([...this.shelves.map((o) => o.style)]);
         for (let i = 0; i < 26; i++) {
-          this.sparks.push({ x: s.x + (this.rand() - 0.5) * s.w, y: s.y - this.r, vx: (this.rand() - 0.5) * 360, vy: -120 - this.rand() * 260, life: 0.8 + this.rand() * 0.6, hue: i % 4 });
+          this.sparks.push({
+            x: s.x + (this.rand() - 0.5) * s.w,
+            y: s.y - this.r,
+            vx: (this.rand() - 0.5) * 360,
+            vy: -120 - this.rand() * 260,
+            life: 0.8 + this.rand() * 0.6,
+            hue: i % 4,
+          });
         }
       }
     }

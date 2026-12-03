@@ -88,7 +88,7 @@ function brush() {
   g.restore();
   g.globalCompositeOperation = 'destination-out';
   let s = 5;
-  const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
   for (let k = 0; k < 6; k++) {
     g.fillStyle = `rgba(0,0,0,${0.18 + rnd() * 0.2})`;
     g.fillRect(0, 7 + k * 10 + rnd() * 2, 96, 3 + rnd() * 2);
@@ -212,7 +212,14 @@ export class FogWindow {
     const [c, g] = canvas(this.W, this.H);
     const t = Math.min(this.W, this.H) * 0.022;
     const rad = Math.min(this.W, this.H) * 0.035;
-    const vg = g.createRadialGradient(this.W / 2, this.H / 2, Math.min(this.W, this.H) * 0.45, this.W / 2, this.H / 2, Math.hypot(this.W, this.H) * 0.55);
+    const vg = g.createRadialGradient(
+      this.W / 2,
+      this.H / 2,
+      Math.min(this.W, this.H) * 0.45,
+      this.W / 2,
+      this.H / 2,
+      Math.hypot(this.W, this.H) * 0.55,
+    );
     vg.addColorStop(0, 'rgba(0,0,0,0)');
     vg.addColorStop(1, 'rgba(0,0,0,0.5)');
     g.fillStyle = vg;
@@ -232,7 +239,13 @@ export class FogWindow {
 
   private seedBeads(n: number) {
     for (let i = 0; i < n; i++) {
-      this.beads.push({ x: Math.random() * this.W, y: Math.random() * this.H, r: 1 + Math.pow(Math.random(), 2) * 2.6, born: -Math.random() * 30, life: 1e9 });
+      this.beads.push({
+        x: Math.random() * this.W,
+        y: Math.random() * this.H,
+        r: 1 + Math.pow(Math.random(), 2) * 2.6,
+        born: -Math.random() * 30,
+        life: 1e9,
+      });
     }
   }
 
@@ -384,7 +397,8 @@ export class FogWindow {
       this.beadTimer = 0.18;
       const x = Math.random() * this.W;
       const y = Math.random() * this.H;
-      if (this.clearAt(x, y) < 30) this.beads.push({ x, y, r: 1 + Math.pow(Math.random(), 2) * 2.4, born: now, life: 1e9 });
+      if (this.clearAt(x, y) < 30)
+        this.beads.push({ x, y, r: 1 + Math.pow(Math.random(), 2) * 2.4, born: now, life: 1e9 });
     }
     if (this.beads.some((b) => now - b.born > b.life)) this.beads = this.beads.filter((b) => now - b.born <= b.life);
   }

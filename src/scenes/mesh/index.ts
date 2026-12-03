@@ -42,7 +42,8 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text?: s
 }
 
 export class MeshScene implements Scene {
-  readonly help = 'Open hand: raise or lower to set the number. Fist: grab and move the mesh. Swipe: a gust of wind. Mouse: drag the mesh, arrow keys change the number.';
+  readonly help =
+    'Open hand: raise or lower to set the number. Fist: grab and move the mesh. Swipe: a gust of wind. Mouse: drag the mesh, arrow keys change the number.';
 
   private ctx!: SceneContext;
   private world = new BagWorld();
@@ -178,14 +179,19 @@ export class MeshScene implements Scene {
       e.preventDefault();
     });
 
-    on(canvas, 'wheel', (e: WheelEvent) => {
-      e.preventDefault();
-      this.wheelAcc += e.deltaY;
-      while (Math.abs(this.wheelAcc) >= 80) {
-        this.setTarget(this.target + (this.wheelAcc < 0 ? 1 : -1));
-        this.wheelAcc -= Math.sign(this.wheelAcc) * 80;
-      }
-    }, { passive: false });
+    on(
+      canvas,
+      'wheel',
+      (e: WheelEvent) => {
+        e.preventDefault();
+        this.wheelAcc += e.deltaY;
+        while (Math.abs(this.wheelAcc) >= 80) {
+          this.setTarget(this.target + (this.wheelAcc < 0 ? 1 : -1));
+          this.wheelAcc -= Math.sign(this.wheelAcc) * 80;
+        }
+      },
+      { passive: false },
+    );
 
     on(canvas, 'pointerdown', (e: PointerEvent) => {
       if (this.drag || !this.nearHanger(e.offsetX, e.offsetY)) return;

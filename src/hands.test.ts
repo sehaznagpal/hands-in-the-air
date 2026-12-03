@@ -20,7 +20,10 @@ function run(sig: HandSignals, t0: number, frames: number, poses: (i: number) =>
   let t = t0;
   for (let i = 0; i < frames; i++) {
     t += 1 / FPS;
-    sig.update(poses(i).map((p) => mockHand(p)), t);
+    sig.update(
+      poses(i).map((p) => mockHand(p)),
+      t,
+    );
   }
   return t;
 }

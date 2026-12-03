@@ -207,8 +207,8 @@ async function openGame(index: number) {
 // ------------------------------------------------- scene tabs and routing
 
 const toggle = $('scene-toggle');
-/** The tabs: every playable game, in card order. */
-const tabs = scenes.map((s, i) => ({ s, i })).filter((t) => !t.s.soon);
+/** The tabs: every game, in card order. */
+const tabs = scenes.map((s, i) => ({ s, i }));
 const toggleButtons = tabs.map(({ s, i }) => {
   const b = document.createElement('button');
   b.type = 'button';
@@ -255,7 +255,10 @@ function setMeta(r: RouteInfo) {
   set('meta[name="twitter:title"]', 'content', r.title);
   set('meta[name="twitter:description"]', 'content', r.description);
   // One <h1> per page: the visible title carries it; the game title is a hidden heading.
-  for (const [id, on] of [['welcome-title', r.id === 'welcome'], ['about-title', r.id === 'about']] as const) {
+  for (const [id, on] of [
+    ['welcome-title', r.id === 'welcome'],
+    ['about-title', r.id === 'about'],
+  ] as const) {
     const el = document.getElementById(id);
     if (!el) continue;
     if (on) {
@@ -329,7 +332,10 @@ app.addEventListener('click', (e) => {
 
 toggle.addEventListener('keydown', (e) => {
   if (!unlocked) return;
-  const at = Math.max(0, tabs.findIndex((t) => t.i === sceneIndex));
+  const at = Math.max(
+    0,
+    tabs.findIndex((t) => t.i === sceneIndex),
+  );
   const n = tabs.length;
   let next = -1;
   if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (at + 1) % n;
